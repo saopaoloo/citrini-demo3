@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #12121a;
+  --bg-card: #1a1a24;
+  --border: #2a2a3a;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0b0;
+  --bull: #22c55e;
+  --bear: #ef4444;
+  --accent: #6366f1;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply bg-[#1a1a24] border border-[#2a2a3a] rounded-xl p-6;
+  }
+
+  .btn-primary {
+    @apply bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-[#2a2a3a] hover:bg-[#3a3a4a] text-white font-medium py-2 px-4 rounded-lg transition-colors;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-bull {
+    @apply bg-green-500/20 text-green-400;
+  }
+
+  .badge-bear {
+    @apply bg-red-500/20 text-red-400;
+  }
+
+  .badge-neutral {
+    @apply bg-gray-500/20 text-gray-400;
+  }
+
+  .badge-open {
+    @apply bg-yellow-500/20 text-yellow-400;
+  }
+
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold;
+  }
+
+  .stat-label {
+    @apply text-sm text-gray-400;
+  }
+
+  .table-row {
+    @apply border-b border-[#2a2a3a] hover:bg-[#1f1f2a] transition-colors;
+  }
+
+  .sentiment-bar {
+    @apply h-2 rounded-full overflow-hidden flex;
+  }
+
+  .sentiment-bull {
+    @apply bg-green-500;
+  }
+
+  .sentiment-bear {
+    @apply bg-red-500;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a4a;
+}
